@@ -663,6 +663,91 @@ const activities = {
           </ol>`;
         result.style.display = 'block';
       });
+    },
+    // Activity 4 for Exercise 4: Attendance status tracker
+    4: function() {
+      contentBox.innerHTML = `<h1>Exercise 4 - Activity 4: Student Attendance Tracker</h1>
+        <p>Enter class attendance records to calculate a student's attendance percentage and status.</p>
+        <form id="attendanceForm" class="panel-card" style="max-width: 620px;">
+          <div class="form-group">
+            <label for="studentName" class="form-label">Student name:</label>
+            <input id="studentName" type="text" required maxlength="50" placeholder="Enter student name" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="totalClasses" class="form-label">Total class meetings:</label>
+            <input id="totalClasses" type="number" required min="1" max="365" placeholder="40" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="presentClasses" class="form-label">Classes attended:</label>
+            <input id="presentClasses" type="number" required min="0" placeholder="36" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="lateClasses" class="form-label">Late arrivals:</label>
+            <input id="lateClasses" type="number" required min="0" placeholder="2" class="form-input">
+          </div>
+          <button type="submit" class="btn btn-primary">Calculate Attendance</button>
+        </form>
+        <div id="attendanceResult" class="result-box" style="display: none;" aria-live="polite"></div>`;
+
+      const form = document.getElementById('attendanceForm');
+      const nameInput = document.getElementById('studentName');
+      const totalInput = document.getElementById('totalClasses');
+      const presentInput = document.getElementById('presentClasses');
+      const lateInput = document.getElementById('lateClasses');
+      const result = document.getElementById('attendanceResult');
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+
+        const name = nameInput.value.trim();
+        const total = totalInput.valueAsNumber;
+        const present = presentInput.valueAsNumber;
+        const late = lateInput.valueAsNumber;
+
+        if (!name) {
+          result.innerHTML = '<p role="alert">Please enter the student name.</p>';
+          result.style.display = 'block';
+          return;
+        }
+        if (!Number.isFinite(total) || total < 1 ||
+            !Number.isFinite(present) || present < 0 ||
+            !Number.isFinite(late) || late < 0) {
+          result.innerHTML = '<p role="alert">Enter valid attendance counts.</p>';
+          result.style.display = 'block';
+          return;
+        }
+        if (present > total) {
+          result.innerHTML = '<p role="alert">Classes attended cannot exceed total class meetings.</p>';
+          result.style.display = 'block';
+          return;
+        }
+
+        const effectiveAttendance = present - (late * 0.25);
+        const percentage = Math.max(0, (effectiveAttendance / total) * 100);
+        const absences = total - present;
+        let status = 'Excellent';
+        let advice = 'Keep maintaining consistent attendance.';
+
+        if (percentage < 75) {
+          status = 'Critical';
+          advice = 'Immediate improvement is needed to meet attendance requirements.';
+        } else if (percentage < 85) {
+          status = 'Needs Improvement';
+          advice = 'Try to attend more meetings and avoid further absences.';
+        } else if (percentage < 95) {
+          status = 'Good';
+          advice = 'You are on track, but monitor upcoming absences.';
+        }
+
+        result.innerHTML = `<h3>Attendance Report: ${name}</h3>
+          <p><strong>Attendance percentage:</strong> ${percentage.toFixed(2)}%</p>
+          <p><strong>Classes attended:</strong> ${present} out of ${total}</p>
+          <p><strong>Late arrivals:</strong> ${late}</p>
+          <p><strong>Absences:</strong> ${absences}</p>
+          <p><strong>Status:</strong> ${status}</p>
+          <p>${advice}</p>`;
+        result.style.display = 'block';
+      });
     }
   }
 };
