@@ -584,6 +584,85 @@ const activities = {
           <p><strong>Estimated total bill: ${formatPesos(totalBill)}</strong></p>`;
         result.style.display = 'block';
       });
+    },
+    // Activity 3 for Exercise 4: Personalized study session planner
+    3: function() {
+      contentBox.innerHTML = `<h1>Exercise 4 - Activity 3: Study Session Planner</h1>
+        <p>Create a simple study schedule based on your available time and preferred learning style.</p>
+        <form id="studyPlannerForm" class="panel-card" style="max-width: 620px;">
+          <div class="form-group">
+            <label for="studySubject" class="form-label">Subject or topic:</label>
+            <input id="studySubject" type="text" required maxlength="40" placeholder="Example: JavaScript loops" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="studyMinutes" class="form-label">Available study time (minutes):</label>
+            <input id="studyMinutes" type="number" required min="15" max="480" step="15" placeholder="60" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="learningStyle" class="form-label">Learning style:</label>
+            <select id="learningStyle" class="form-select">
+              <option value="practice">Practice problems</option>
+              <option value="review">Read and review notes</option>
+              <option value="recall">Active recall</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Build My Study Plan</button>
+        </form>
+        <div id="studyPlanResult" class="result-box" style="display: none;" aria-live="polite"></div>`;
+
+      const form = document.getElementById('studyPlannerForm');
+      const subjectInput = document.getElementById('studySubject');
+      const minutesInput = document.getElementById('studyMinutes');
+      const styleInput = document.getElementById('learningStyle');
+      const result = document.getElementById('studyPlanResult');
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+
+        const subject = subjectInput.value.trim();
+        const totalMinutes = minutesInput.valueAsNumber;
+        if (!subject) {
+          result.innerHTML = '<p role="alert">Please enter a subject or topic.</p>';
+          result.style.display = 'block';
+          return;
+        }
+        if (!Number.isFinite(totalMinutes) || totalMinutes < 15 || totalMinutes > 480) {
+          result.innerHTML = '<p role="alert">Enter a study time from 15 to 480 minutes.</p>';
+          result.style.display = 'block';
+          return;
+        }
+
+        const styleTasks = {
+          practice: [
+            'Solve 3 easy warm-up problems',
+            'Complete a mixed set of exercises',
+            'Check answers and fix mistakes'
+          ],
+          review: [
+            'Skim key definitions and examples',
+            'Rewrite one-page summary',
+            'Highlight areas that need review'
+          ],
+          recall: [
+            'Close notes and recall key ideas',
+            'Answer practice questions from memory',
+            'Review missed concepts'
+          ]
+        };
+        const tasks = styleTasks[styleInput.value];
+        const reviewTime = 5;
+        const blockTime = Math.max(5, Math.floor((totalMinutes - reviewTime) / 3));
+        const finalTime = totalMinutes - (blockTime * 3);
+
+        result.innerHTML = `<h3>${subject} — ${totalMinutes}-Minute Plan</h3>
+          <ol class="card-list">
+            <li class="card-list-item"><strong>0–${blockTime} min:</strong> ${tasks[0]}</li>
+            <li class="card-list-item"><strong>${blockTime}–${blockTime * 2} min:</strong> ${tasks[1]}</li>
+            <li class="card-list-item"><strong>${blockTime * 2}–${blockTime * 3} min:</strong> ${tasks[2]}</li>
+            <li class="card-list-item alt"><strong>Final ${finalTime} min:</strong> Reflect on progress and record 3 takeaways.</li>
+          </ol>`;
+        result.style.display = 'block';
+      });
     }
   }
 };
