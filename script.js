@@ -748,6 +748,184 @@ const activities = {
           <p>${advice}</p>`;
         result.style.display = 'block';
       });
+    },
+    // Activity 5 for Exercise 4: Assignment deadline tracker
+    5: function() {
+      contentBox.innerHTML = `<h1>Exercise 4 - Activity 5: Assignment Deadline Tracker</h1>
+        <p>Add assignments and monitor their remaining time and priority.</p>
+        <form id="deadlineForm" class="panel-card" style="max-width: 620px;">
+          <div class="form-group">
+            <label for="assignmentName" class="form-label">Assignment name:</label>
+            <input id="assignmentName" type="text" required maxlength="60" placeholder="Example: JavaScript project" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="subjectName" class="form-label">Subject:</label>
+            <input id="subjectName" type="text" required maxlength="40" placeholder="Example: Web Development" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="deadlineDate" class="form-label">Deadline:</label>
+            <input id="deadlineDate" type="datetime-local" required class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="assignmentPriority" class="form-label">Priority:</label>
+            <select id="assignmentPriority" class="form-select">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div class="inline-actions">
+            <button type="submit" class="btn btn-primary">Add Assignment</button>
+            <button type="button" id="clearAssignments" class="btn btn-secondary">Clear All</button>
+          </div>
+        </form>
+        <div id="deadlineSummary" class="result-box" style="display: none;" aria-live="polite">
+          <h3>Upcoming Assignments</h3>
+          <p id="deadlineError" role="alert" style="display: none;"></p>
+          <ul id="assignmentList" class="card-list"></ul>
+        </div>`;
+
+      const form = document.getElementById('deadlineForm');
+      const assignmentInput = document.getElementById('assignmentName');
+      const subjectInput = document.getElementById('subjectName');
+      const deadlineInput = document.getElementById('deadlineDate');
+      const priorityInput = document.getElementById('assignmentPriority');
+      const summary = document.getElementById('deadlineSummary');
+      const list = document.getElementById('assignmentList');
+      const error = document.getElementById('deadlineError');
+      const clearButton = document.getElementById('clearAssignments');
+      const assignments = [];
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+
+        const name = assignmentInput.value.trim();
+        const subject = subjectInput.value.trim();
+        const deadline = new Date(deadlineInput.value);
+
+        if (!name || !subject || Number.isNaN(deadline.getTime())) {
+          error.textContent = 'Complete all assignment fields.';
+          error.style.display = 'block';
+          summary.style.display = 'block';
+          return;
+        }
+        if (deadline.getTime() <= Date.now()) {
+          error.textContent = 'Choose a deadline in the future.';
+          error.style.display = 'block';
+          summary.style.display = 'block';
+          return;
+        }
+
+        assignments.push({
+          name,
+          subject,
+          deadline,
+          priority: priorityInput.value
+        });
+        assignments.sort((a, b) => a.deadline - b.deadline);
+        error.style.display = 'none';
+        error.textContent = '';
+        renderAssignments();
+        form.reset();
+      });
+
+      function renderAssignments() {
+        list.innerHTML = '';
+        summary.style.display = 'block';
+
+        if (assignments.length === 0) {
+          const emptyItem = document.createElement('li');
+          emptyItem.className = 'card-list-item';
+          emptyItem.textContent = 'No assignments have been added.';
+          list.appendChild(emptyItem);
+          return;
+        }
+
+        assignments.forEach((assignment, index) => {
+          const remainingMilliseconds = assignment.deadline.getTime() - Date.now();
+          const remainingHours = Math.ceil(remainingMilliseconds / 3600000);
+          const remainingText = remainingHours >= 24
+            ? `${Math.ceil(remainingHours / 24)} day(s)`
+            : `${remainingHours} hour(s)`;
+          const item = document.createElement('li');
+          item.className = 'card-list-item';
+
+          const details = document.createElement('div');
+          const title = document.createElement('strong');
+          title.textContent = assignment.name;
+          const subject = document.createElement('p');
+          subject.textContent = `${assignment.subject} — ${assignment.priority} priority`;
+          const deadline = document.createElement('p');
+          deadline.textContent = `Due: ${assignment.deadline.toLocaleString()} (${remainingText} remaining)`;
+          details.append(title, subject, deadline);
+
+          const removeButton = document.createElement('button');
+          removeButton.type = 'button';
+          removeButton.className = 'btn btn-danger';
+          removeButton.textContent = 'Remove';
+          removeButton.addEventListener('click', () => {
+            assignments.splice(index, 1);
+            renderAssignments();
+          });
+
+          item.append(details, removeButton);
+          list.appendChild(item);
+        });
+      }
+
+      clearButton.addEventListener('click', () => {
+        assignments.length = 0;
+        renderAssignments();
+      });
+    },
+    // Activity 6 for Exercise 4: Simple coin flip simulator
+    6: function() {
+      contentBox.innerHTML = `<h1>Exercise 4 - Activity 6: Coin Flip Simulator</h1>
+        <p>Click the coin to flip it and see whether it lands on Heads or Tails.</p>
+        <div class="panel-card" style="max-width: 420px; text-align: center;">
+          <button id="coinButton" type="button" class="btn btn-primary"
+            style="width: 150px; height: 150px; border-radius: 50%; font-size: 28px;">Flip</button>
+          <div id="coinResult" class="result-box" aria-live="polite">
+            <h3>Ready to flip</h3>
+          </div>
+          <p><strong>Heads:</strong> <span id="headsCount">0</span></p>
+          <p><strong>Tails:</strong> <span id="tailsCount">0</span></p>
+          <div class="inline-actions" style="justify-content: center;">
+            <button id="resetCoin" type="button" class="btn btn-secondary">Reset</button>
+          </div>
+        </div>`;
+
+      let heads = 0;
+      let tails = 0;
+
+      const coinButton = document.getElementById('coinButton');
+      const coinResult = document.getElementById('coinResult');
+      const headsCount = document.getElementById('headsCount');
+      const tailsCount = document.getElementById('tailsCount');
+      const resetButton = document.getElementById('resetCoin');
+
+      coinButton.addEventListener('click', () => {
+        const isHeads = Math.random() < 0.5;
+        if (isHeads) {
+          heads++;
+        } else {
+          tails++;
+        }
+
+        coinButton.textContent = isHeads ? 'H' : 'T';
+        coinResult.innerHTML = `<h3>${isHeads ? 'Heads' : 'Tails'}!</h3>`;
+        headsCount.textContent = heads;
+        tailsCount.textContent = tails;
+      });
+
+      resetButton.addEventListener('click', () => {
+        heads = 0;
+        tails = 0;
+        coinButton.textContent = 'Flip';
+        coinResult.innerHTML = '<h3>Ready to flip</h3>';
+        headsCount.textContent = '0';
+        tailsCount.textContent = '0';
+      });
     }
   }
 };
