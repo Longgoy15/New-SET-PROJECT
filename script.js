@@ -22,7 +22,17 @@ function toggleSidebar() {
 }
 
 function showWelcome(message = 'Select an activity.') {
-  contentBox.innerHTML = `<h2>Welcome</h2><p>${message}</p>`;
+  contentBox.innerHTML = `
+    <section class="welcome-panel">
+      <div class="welcome-copy">
+        <p class="eyebrow">BSCS Learning Hub</p>
+        <h2>Build. Practice. Improve.</h2>
+        <p>${message}</p>
+      </div>
+      <div class="welcome-mark" aria-hidden="true">
+        <span>{ }</span>
+      </div>
+    </section>`;
 }
 
 // Function to show a section based on the section ID from header navigation

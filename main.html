@@ -1,16 +1,24 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BSCS Activities - Programming Exercises</title>
+  <title>BSCS Activities</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <!-- TOP HEADER -->
 <header class="top-header">
-  <button id="showActivity" class="sidebar-toggle" type="button">Show Activity</button>
-  <h2>Bachelor of Science in Computer Science - Activities</h2>
+  <div class="brand">
+    <button id="showActivity" class="sidebar-toggle" type="button" aria-label="Open exercises">
+      <span></span><span></span><span></span>
+    </button>
+    <div>
+      <p class="brand-kicker">BSCS Portfolio</p>
+      <h1>Programming Activities</h1>
+    </div>
+  </div>
   <nav class="top-nav">
     <ul>
       <li><a href="#home" class="nav-link">Profile</a></li>
@@ -69,7 +77,13 @@
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-panel">
-      <h3>Exercises</h3>
+      <div class="sidebar-heading">
+        <div>
+          <p>Activity library</p>
+          <h3>Exercises</h3>
+        </div>
+        <button id="sidebarClose" class="sidebar-close" type="button" aria-label="Close exercises">&times;</button>
+      </div>
       <ul class="exercise-menu" id="exerciseMenu"></ul>
     </div>
   </aside>
