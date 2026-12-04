@@ -52,6 +52,36 @@ export const activities = {
       container.innerHTML = `<h1>Exercise 2 - Activity 7: JavaScript and HTML Interaction</h1>
         <button id="btnClickMe" style="padding:10px 16px; font-size:16px;">Click Me</button>`;
       container.querySelector('#btnClickMe').addEventListener('click', () => alert('Button Clicked!'));
+    },
+    8: (container) => {
+      container.innerHTML = `<h1>Exercise 2 - Activity 8: Greeting Generator</h1>
+        <p><strong>Objective:</strong> Practice variables and HTML interaction.</p>
+        <div class="panel-card">
+          <div class="form-group">
+            <label for="greetingName">Your name:</label>
+            <input type="text" id="greetingName" class="form-input" placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label for="favoriteNumber">Favorite number:</label>
+            <input type="number" id="favoriteNumber" class="form-input" placeholder="Enter a number">
+          </div>
+          <button id="greetingBtn" class="btn btn-primary">Create Greeting</button>
+          <p id="greetingResult" class="result-box" style="display:none"></p>
+        </div>`;
+
+      const nameInput = container.querySelector('#greetingName');
+      const numberInput = container.querySelector('#favoriteNumber');
+      const greetingButton = container.querySelector('#greetingBtn');
+      const greetingResult = container.querySelector('#greetingResult');
+
+      greetingButton.addEventListener('click', () => {
+        const name = nameInput.value.trim();
+        const favoriteNumber = numberInput.value.trim();
+        greetingResult.style.display = 'block';
+        greetingResult.textContent = name && favoriteNumber
+          ? `Hello, ${name}! Your favorite number is ${favoriteNumber}.`
+          : 'Please enter your name and favorite number.';
+      });
     }
   },
   3: {

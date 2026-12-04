@@ -70,6 +70,37 @@ export function Ex2Act7(){
   )
 }
 
+export function Ex2Act8(){
+  const [name, setName] = useState('')
+  const [favoriteNumber, setFavoriteNumber] = useState('')
+  const [result, setResult] = useState('')
+
+  function createGreeting() {
+    setResult(name.trim() && favoriteNumber.trim()
+      ? `Hello, ${name.trim()}! Your favorite number is ${favoriteNumber.trim()}.`
+      : 'Please enter your name and favorite number.')
+  }
+
+  return (
+    <div>
+      <h1>Exercise 2 - Activity 8: Greeting Generator</h1>
+      <p><strong>Objective:</strong> Practice variables and HTML interaction.</p>
+      <div className="panel-card">
+        <div className="form-group">
+          <label htmlFor="greetingName">Your name:</label>
+          <input id="greetingName" className="form-input" value={name} onChange={e => setName(e.target.value)} placeholder="Enter your name" />
+        </div>
+        <div className="form-group">
+          <label htmlFor="favoriteNumber">Favorite number:</label>
+          <input id="favoriteNumber" type="number" className="form-input" value={favoriteNumber} onChange={e => setFavoriteNumber(e.target.value)} placeholder="Enter a number" />
+        </div>
+        <button className="btn btn-primary" onClick={createGreeting}>Create Greeting</button>
+        {result && <p className="result-box">{result}</p>}
+      </div>
+    </div>
+  )
+}
+
 // Exercise 3 components
 export function Ex3Act1(){
   const [bg, setBg] = useState('#ffffff')
@@ -169,6 +200,7 @@ export const activityComponents = {
   '2-5': Ex2Act5,
   '2-6': Ex2Act6,
   '2-7': Ex2Act7,
+  '2-8': Ex2Act8,
   '3-1': Ex3Act1,
   '3-2': Ex3Act2,
   '3-3': Ex3Act3,

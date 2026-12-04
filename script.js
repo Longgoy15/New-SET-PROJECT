@@ -186,6 +186,43 @@ const activities = {
         console.log('Button was clicked');
       });
     },
+
+    // Activity 8 for Exercise 2: Beginner-friendly greeting generator
+    8: function() {
+      contentBox.innerHTML = `<h1>Exercise 2 - Activity 8: Greeting Generator</h1>
+        <p><strong>Objective:</strong> Practice variables and HTML interaction.</p>
+        <div class="panel-card">
+          <div class="form-group">
+            <label for="greetingName">Your name:</label>
+            <input type="text" id="greetingName" class="form-input" placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label for="favoriteNumber">Favorite number:</label>
+            <input type="number" id="favoriteNumber" class="form-input" placeholder="Enter a number">
+          </div>
+          <button id="greetingBtn" class="btn btn-primary">Create Greeting</button>
+          <p id="greetingResult" class="result-box" style="display:none"></p>
+        </div>`;
+
+      const nameInput = document.getElementById('greetingName');
+      const numberInput = document.getElementById('favoriteNumber');
+      const greetingButton = document.getElementById('greetingBtn');
+      const greetingResult = document.getElementById('greetingResult');
+
+      greetingButton.addEventListener('click', function() {
+        const name = nameInput.value.trim();
+        const favoriteNumber = numberInput.value.trim();
+
+        if (!name || !favoriteNumber) {
+          greetingResult.style.display = 'block';
+          greetingResult.textContent = 'Please enter your name and favorite number.';
+          return;
+        }
+
+        greetingResult.style.display = 'block';
+        greetingResult.textContent = `Hello, ${name}! Your favorite number is ${favoriteNumber}.`;
+      });
+    },
   },
   // Exercise 3 activities
   3: {
