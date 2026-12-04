@@ -1,15 +1,15 @@
 // Ported activities from original script.js
 export const activities = {
-  2: {
+  1: {
     1: (container) => {
-      container.innerHTML = `<h1>Exercise 2 - Activity 1: Your First JavaScript Output</h1>
+      container.innerHTML = `<h1>Exercise 1 - Activity 1: Your First JavaScript Output</h1>
         <p><strong>Objective:</strong> Learn how JavaScript displays output.</p>
         <p><strong>Tasks:</strong> Show an alert and write to the console.</p>`;
       alert('Welcome to JavaScript!');
       console.log('This is my first JS program.');
     },
     2: (container) => {
-      container.innerHTML = `<h1>Exercise 2 - Activity 2: Variables and Data Types</h1>
+      container.innerHTML = `<h1>Exercise 1 - Activity 2: Variables and Data Types</h1>
         <p><strong>Objective:</strong> Understand variables and basic data types.</p>`;
       const name = 'Andrew';
       const age = 20;
@@ -18,7 +18,7 @@ export const activities = {
       container.appendChild(para);
     },
     3: (container) => {
-      container.innerHTML = `<h1>Exercise 2 - Activity 3: Simple Calculator</h1>
+      container.innerHTML = `<h1>Exercise 1 - Activity 3: Simple Calculator</h1>
         <p><strong>Objective:</strong> Practice arithmetic operations.</p>`;
       function calculate(a, b) {
         console.log('Sum:', a + b);
@@ -29,18 +29,18 @@ export const activities = {
       calculate(67, 4);
     },
     4: (container) => {
-      container.innerHTML = `<h1>Exercise 2 - Activity 4: User Input using prompt()</h1>`;
+      container.innerHTML = `<h1>Exercise 1 - Activity 4: User Input using prompt()</h1>`;
       const userName = prompt('Enter your name:');
       const favNum = prompt('Enter your favorite number:');
       alert('Hello ' + userName + '! Your favorite number is ' + favNum + '.');
     },
     5: (container) => {
-      container.innerHTML = `<h1>Exercise 2 - Activity 5: Conditional Statements</h1>`;
+      container.innerHTML = `<h1>Exercise 1 - Activity 5: Conditional Statements</h1>`;
       const ageInput = parseInt(prompt('Enter your age:'), 10) || 0;
       if (ageInput >= 18) alert('You are eligible.'); else alert('You are not eligible.');
     },
     6: (container) => {
-      container.innerHTML = `<h1>Exercise 2 - Activity 6: Loops (Basic)</h1>
+      container.innerHTML = `<h1>Exercise 1 - Activity 6: Loops (Basic)</h1>
         <div id="loopOutput" style="background:#f0f0f0;padding:10px;border-radius:4px;min-height:50px;"></div>`;
       const out = container.querySelector('#loopOutput');
       out.innerHTML += '<strong>For loop 1 to 10:</strong><br>';
@@ -49,12 +49,12 @@ export const activities = {
       let j = 10; while (j >= 1) { out.innerHTML += j + ' '; j--; }
     },
     7: (container) => {
-      container.innerHTML = `<h1>Exercise 2 - Activity 7: JavaScript and HTML Interaction</h1>
+      container.innerHTML = `<h1>Exercise 1 - Activity 7: JavaScript and HTML Interaction</h1>
         <button id="btnClickMe" style="padding:10px 16px; font-size:16px;">Click Me</button>`;
       container.querySelector('#btnClickMe').addEventListener('click', () => alert('Button Clicked!'));
     },
     8: (container) => {
-      container.innerHTML = `<h1>Exercise 2 - Activity 8: Greeting Generator</h1>
+      container.innerHTML = `<h1>Exercise 1 - Activity 8: Greeting Generator</h1>
         <p><strong>Objective:</strong> Practice variables and HTML interaction.</p>
         <div class="panel-card">
           <div class="form-group">

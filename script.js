@@ -56,33 +56,18 @@ function showSection(sectionId) {
 const activities = {
   // Exercise 1 activities
   1: {
-    // Activity 1 for Exercise 1
+    // Activity 1 for Exercise 1: Introduction sa JavaScript output
     1: function() {
-      contentBox.innerHTML = `<h1>Exercise 1 - Activity 1</h1>
-        <p>Welcome to JavaScript!</p>`;
-      alert("Exercise1 Activity1");
-      console.log("First JS program.");
-    },
-    // Activity 2 for Exercise 1
-    2: function() {
-      contentBox.innerHTML = `<h1>Exercise 1 - Activity 2</h1>
-        <p>This is the second activity for exercise 1.</p>`;
-    }
-  },
-  // Exercise 2 activities
-  2: {
-    // Activity 1 for Exercise 2: Introduction sa JavaScript output
-    1: function() {
-      contentBox.innerHTML = `<h1>Exercise 2 - Activity 1: Your First JavaScript Output</h1>
+      contentBox.innerHTML = `<h1>Exercise 1 - Activity 1: Your First JavaScript Output</h1>
         <p><strong>Objective:</strong> Learn how JavaScript displays output.</p>
         <p><strong>Tasks:</strong> Show an alert and write to the console.</p>`;
       alert("Welcome to JavaScript!");
       console.log("This is my first JS program.");
     },
 
-    // Activity 2 for Exercise 2: Variables at data types
+    // Activity 2 for Exercise 1: Variables at data types
     2: function() {
-      contentBox.innerHTML = `<h1>Exercise 2 - Activity 2: Variables and Data Types</h1>
+      contentBox.innerHTML = `<h1>Exercise 1 - Activity 2: Variables and Data Types</h1>
         <p><strong>Objective:</strong> Understand variables and basic data types.</p>`;
       const name = "Andrew"; // string
       const age = 20; // number
@@ -95,9 +80,9 @@ const activities = {
       contentBox.appendChild(para);
     },
 
-    // Activity 3 for Exercise 2: Simple calculator gamit ang arithmetic operations
+    // Activity 3 for Exercise 1: Simple calculator gamit ang arithmetic operations
     3: function() {
-      contentBox.innerHTML = `<h1>Exercise 2 - Activity 3: Simple Calculator</h1>
+      contentBox.innerHTML = `<h1>Exercise 1 - Activity 3: Simple Calculator</h1>
         <p><strong>Objective:</strong> Practice arithmetic operations.</p>
         <p><strong>Tasks:</strong></p>
         <ol>
@@ -123,9 +108,9 @@ const activities = {
       calculate(a, b);
     },
 
-    // Activity 4 for Exercise 2: User input gamit ang prompt
+    // Activity 4 for Exercise 1: User input gamit ang prompt
     4: function() {
-      contentBox.innerHTML = `<h1>Exercise 2 - Activity 4: User Input using prompt()</h1>
+      contentBox.innerHTML = `<h1>Exercise 1 - Activity 4: User Input using prompt()</h1>
         <p><strong>Objective:</strong> Interact with the user via prompts.</p>`;
       const userName = prompt('Enter your name:');
       const favNum = prompt('Enter your favorite number:');
@@ -133,9 +118,9 @@ const activities = {
       console.log('User:', userName, 'Favorite number:', favNum);
     },
 
-    // Activity 5 for Exercise 2: Conditional statements gamit ang if/else
+    // Activity 5 for Exercise 1: Conditional statements gamit ang if/else
     5: function() {
-      contentBox.innerHTML = `<h1>Exercise 2 - Activity 5: Conditional Statements</h1>
+      contentBox.innerHTML = `<h1>Exercise 1 - Activity 5: Conditional Statements</h1>
         <p><strong>Objective:</strong> Introduce if / else.</p>`;
       const ageInput = parseInt(prompt('Enter your age:'), 10) || 0;
       if (ageInput >= 18) {
@@ -147,9 +132,9 @@ const activities = {
       }
     },
 
-    // Activity 6 for Exercise 2: Loops (for and while)
+    // Activity 6 for Exercise 1: Loops (for and while)
     6: function() {
-      contentBox.innerHTML = `<h1>Exercise 2 - Activity 6: Loops (Basic)</h1>
+      contentBox.innerHTML = `<h1>Exercise 1 - Activity 6: Loops (Basic)</h1>
         <p><strong>Objective:</strong> Understand repetition with loops.</p>
         <p>Output:</p>
         <div id="loopOutput" style="background:#f0f0f0;padding:10px;border-radius:4px;min-height:50px;"></div>`;
@@ -176,9 +161,9 @@ const activities = {
       }
     },
 
-    // Activity 7 for Exercise 2: JavaScript and HTML interaction with event listeners
+    // Activity 7 for Exercise 1: JavaScript and HTML interaction with event listeners
     7: function() {
-      contentBox.innerHTML = `<h1>Exercise 2 - Activity 7: JavaScript and HTML Interaction</h1>
+      contentBox.innerHTML = `<h1>Exercise 1 - Activity 7: JavaScript and HTML Interaction</h1>
         <p><strong>Objective:</strong> Connect JavaScript with the webpage.</p>
         <button id="btnClickMe" style="padding:10px 16px; font-size:16px;">Click Me</button>`;
       document.getElementById('btnClickMe').addEventListener('click', function() {
@@ -187,9 +172,9 @@ const activities = {
       });
     },
 
-    // Activity 8 for Exercise 2: Beginner-friendly greeting generator
+    // Activity 8 for Exercise 1: Beginner-friendly greeting generator
     8: function() {
-      contentBox.innerHTML = `<h1>Exercise 2 - Activity 8: Greeting Generator</h1>
+      contentBox.innerHTML = `<h1>Exercise 1 - Activity 8: Greeting Generator</h1>
         <p><strong>Objective:</strong> Practice variables and HTML interaction.</p>
         <div class="panel-card">
           <div class="form-group">
@@ -1057,7 +1042,7 @@ function buildExerciseMenu() {
   if (!exerciseMenu) return;
   exerciseMenu.innerHTML = '';
 
-  [2, 3, 4].forEach(exerciseId => {
+  [1, 3, 4].forEach(exerciseId => {
     if (!activities[exerciseId]) return;
 
     const exerciseItem = document.createElement('li');

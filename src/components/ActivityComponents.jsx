@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react'
 import TodoList from './TodoList'
 import GradeCalculator from './GradeCalculator'
 
-// Exercise 2 components
+// Exercise 1 components
 export function Ex2Act1() {
-  useEffect(() => { alert('Exercise2 Activity1'); console.log('First JS program.'); }, [])
+  useEffect(() => { alert('Exercise1 Activity1'); console.log('First JS program.'); }, [])
   return (
     <div>
       <h1>Exercise 1 - Activity 1</h1>
@@ -17,7 +17,7 @@ export function Ex2Act2() {
   const name = 'Andrew'; const age = 20; const isStudent = true
   return (
     <div>
-      <h1>Exercise 2 - Activity 2: Variables</h1>
+      <h1>Exercise 1 - Activity 2: Variables</h1>
       <p>My name is {name}, I am {age} years old. Student: {String(isStudent)}</p>
     </div>
   )
@@ -30,7 +30,7 @@ export function Ex2Act3() {
   }, [])
   return (
     <div>
-      <h1>Exercise 2 - Activity 3: Simple Calculator</h1>
+      <h1>Exercise 1 - Activity 3: Simple Calculator</h1>
       <p>Check the console for arithmetic outputs.</p>
     </div>
   )
@@ -38,12 +38,12 @@ export function Ex2Act3() {
 
 export function Ex2Act4(){
   useEffect(()=>{ const userName = prompt('Enter your name:'); const favNum = prompt('Enter your favorite number:'); alert('Hello ' + userName + '! Your favorite number is ' + favNum + '.'); console.log('User:',userName,'Favorite number:',favNum); },[]) 
-  return <div><h1>Exercise 2 - Activity 4: User Input</h1><p>Prompts displayed on load.</p></div>
+  return <div><h1>Exercise 1 - Activity 4: User Input</h1><p>Prompts displayed on load.</p></div>
 }
 
 export function Ex2Act5(){
   useEffect(()=>{ const ageInput = parseInt(prompt('Enter your age:'),10) || 0; if (ageInput >= 18) { alert('You are eligible.'); console.log('Eligible: age =', ageInput); } else { alert('You are not eligible.'); console.log('Not eligible: age =', ageInput); } },[])
-  return <div><h1>Exercise 2 - Activity 5: Conditional Statements</h1></div>
+  return <div><h1>Exercise 1 - Activity 5: Conditional Statements</h1></div>
 }
 
 export function Ex2Act6(){
@@ -58,13 +58,13 @@ export function Ex2Act6(){
     console.log('For loop 1 to 10:'); for(let i=1;i<=10;i++) console.log(i)
     console.log('While loop 10 to 1:'); let k=10; while(k>=1){ console.log(k); k-- }
   },[])
-  return <div><h1>Exercise 2 - Activity 6: Loops</h1><pre style={{background:'#f0f0f0',padding:10,borderRadius:4,whiteSpace:'pre-wrap'}}>{output}</pre></div>
+  return <div><h1>Exercise 1 - Activity 6: Loops</h1><pre style={{background:'#f0f0f0',padding:10,borderRadius:4,whiteSpace:'pre-wrap'}}>{output}</pre></div>
 }
 
 export function Ex2Act7(){
   return (
     <div>
-      <h1>Exercise 2 - Activity 7</h1>
+      <h1>Exercise 1 - Activity 7</h1>
       <button className="btn btn-primary" onClick={()=>{ alert('Button Clicked!'); console.log('Button was clicked'); }}>Click Me</button>
     </div>
   )
@@ -83,7 +83,7 @@ export function Ex2Act8(){
 
   return (
     <div>
-      <h1>Exercise 2 - Activity 8: Greeting Generator</h1>
+      <h1>Exercise 1 - Activity 8: Greeting Generator</h1>
       <p><strong>Objective:</strong> Practice variables and HTML interaction.</p>
       <div className="panel-card">
         <div className="form-group">
@@ -193,14 +193,14 @@ export function Ex3Act7(){
 
 // mapping helper
 export const activityComponents = {
-  '2-1': Ex2Act1,
-  '2-2': Ex2Act2,
-  '2-3': Ex2Act3,
-  '2-4': Ex2Act4,
-  '2-5': Ex2Act5,
-  '2-6': Ex2Act6,
-  '2-7': Ex2Act7,
-  '2-8': Ex2Act8,
+  '1-1': Ex2Act1,
+  '1-2': Ex2Act2,
+  '1-3': Ex2Act3,
+  '1-4': Ex2Act4,
+  '1-5': Ex2Act5,
+  '1-6': Ex2Act6,
+  '1-7': Ex2Act7,
+  '1-8': Ex2Act8,
   '3-1': Ex3Act1,
   '3-2': Ex3Act2,
   '3-3': Ex3Act3,
