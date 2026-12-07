@@ -208,6 +208,33 @@ const activities = {
         greetingResult.textContent = `Hello, ${name}! Your favorite number is ${favoriteNumber}.`;
       });
     },
+    // Activity 9 for Exercise 1: Simple age checker
+    9: function() {
+      contentBox.innerHTML = `<h1>Exercise 1 - Activity 9: Age Checker</h1>
+        <p><strong>Objective:</strong> Practice variables and an if/else statement.</p>
+        <div class="panel-card">
+          <div class="form-group">
+            <label for="ageInput" class="form-label">Enter your age:</label>
+            <input type="number" id="ageInput" class="form-input" min="0" placeholder="Example: 18">
+          </div>
+          <button id="checkAgeBtn" class="btn btn-primary">Check Age</button>
+          <p id="ageResult" class="result-box" style="display: none;"></p>
+        </div>`;
+
+      document.getElementById('checkAgeBtn').addEventListener('click', function() {
+        const age = parseInt(document.getElementById('ageInput').value, 10);
+        const result = document.getElementById('ageResult');
+
+        if (isNaN(age) || age < 0) {
+          result.textContent = 'Please enter a valid age.';
+        } else if (age >= 18) {
+          result.textContent = 'You are an adult.';
+        } else {
+          result.textContent = 'You are a minor.';
+        }
+        result.style.display = 'block';
+      });
+    },
   },
   // Exercise 3 activities
   3: {

@@ -101,6 +101,33 @@ export function Ex2Act8(){
   )
 }
 
+export function Ex1Act9(){
+  const [age, setAge] = useState('')
+  const [result, setResult] = useState('')
+
+  function checkAge() {
+    const value = parseInt(age, 10)
+    if (isNaN(value) || value < 0) setResult('Please enter a valid age.')
+    else if (value >= 18) setResult('You are an adult.')
+    else setResult('You are a minor.')
+  }
+
+  return (
+    <div>
+      <h1>Exercise 1 - Activity 9: Age Checker</h1>
+      <p><strong>Objective:</strong> Practice variables and an if/else statement.</p>
+      <div className="panel-card">
+        <div className="form-group">
+          <label>Enter your age:</label>
+          <input type="number" min="0" className="form-input" value={age} onChange={e => setAge(e.target.value)} placeholder="Example: 18" />
+        </div>
+        <button className="btn btn-primary" onClick={checkAge}>Check Age</button>
+        {result && <p className="result-box">{result}</p>}
+      </div>
+    </div>
+  )
+}
+
 // Exercise 3 components
 export function Ex3Act1(){
   const [bg, setBg] = useState('#ffffff')
@@ -257,6 +284,7 @@ export const activityComponents = {
   '1-6': Ex2Act6,
   '1-7': Ex2Act7,
   '1-8': Ex2Act8,
+  '1-9': Ex1Act9,
   '3-1': Ex3Act1,
   '3-2': Ex3Act2,
   '3-3': Ex3Act3,

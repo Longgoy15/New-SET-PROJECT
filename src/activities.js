@@ -82,6 +82,27 @@ export const activities = {
           ? `Hello, ${name}! Your favorite number is ${favoriteNumber}.`
           : 'Please enter your name and favorite number.';
       });
+    },
+    9: (container) => {
+      container.innerHTML = `<h1>Exercise 1 - Activity 9: Age Checker</h1>
+        <p><strong>Objective:</strong> Practice variables and an if/else statement.</p>
+        <div class="panel-card">
+          <div class="form-group">
+            <label for="ageInput">Enter your age:</label>
+            <input type="number" id="ageInput" class="form-input" min="0" placeholder="Example: 18">
+          </div>
+          <button id="checkAgeBtn" class="btn btn-primary">Check Age</button>
+          <p id="ageResult" class="result-box" style="display:none"></p>
+        </div>`;
+
+      container.querySelector('#checkAgeBtn').addEventListener('click', () => {
+        const age = parseInt(container.querySelector('#ageInput').value, 10);
+        const result = container.querySelector('#ageResult');
+        if (isNaN(age) || age < 0) result.textContent = 'Please enter a valid age.';
+        else if (age >= 18) result.textContent = 'You are an adult.';
+        else result.textContent = 'You are a minor.';
+        result.style.display = 'block';
+      });
     }
   },
   3: {
