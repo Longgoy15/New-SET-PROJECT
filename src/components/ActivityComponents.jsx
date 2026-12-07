@@ -213,6 +213,40 @@ export function Ex3Act9(){
   )
 }
 
+export function Ex4Act7(){
+  const [firstNumber, setFirstNumber] = useState('')
+  const [secondNumber, setSecondNumber] = useState('')
+  const [result, setResult] = useState('')
+
+  function compareNumbers() {
+    const first = parseFloat(firstNumber)
+    const second = parseFloat(secondNumber)
+    if (isNaN(first) || isNaN(second)) setResult('Please enter both numbers.')
+    else if (first > second) setResult(first + ' is greater than ' + second + '.')
+    else if (second > first) setResult(second + ' is greater than ' + first + '.')
+    else setResult('Both numbers are equal.')
+  }
+
+  return (
+    <div>
+      <h1>Exercise 4 - Activity 7: Number Comparison</h1>
+      <p>Enter two numbers to find out which one is greater.</p>
+      <div className="panel-card">
+        <div className="form-group">
+          <label>First number:</label>
+          <input type="number" className="form-input" value={firstNumber} onChange={e => setFirstNumber(e.target.value)} placeholder="Enter first number" />
+        </div>
+        <div className="form-group">
+          <label>Second number:</label>
+          <input type="number" className="form-input" value={secondNumber} onChange={e => setSecondNumber(e.target.value)} placeholder="Enter second number" />
+        </div>
+        <button className="btn btn-primary" onClick={compareNumbers}>Compare</button>
+        {result && <p className="result-box">{result}</p>}
+      </div>
+    </div>
+  )
+}
+
 // mapping helper
 export const activityComponents = {
   '1-1': Ex2Act1,
@@ -232,7 +266,8 @@ export const activityComponents = {
   '3-7': Ex3Act7,
   '3-8': TodoList,
   '3-9': Ex3Act9,
-  '4-1': GradeCalculator
+  '4-1': GradeCalculator,
+  '4-7': Ex4Act7
 }
 
 export default activityComponents

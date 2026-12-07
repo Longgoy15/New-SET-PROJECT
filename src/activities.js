@@ -236,6 +236,39 @@ export const activities = {
       quizCountInput.addEventListener('input', () => { const count = Math.max(0, parseInt(quizCountInput.value,10) || 0); generateQuizInputs(count); });
       examScoreInput.addEventListener('input', updateGradeResult); mcoScoreInput.addEventListener('input', updateGradeResult);
       container.querySelector('#resetGradeBtn').addEventListener('click', () => { quizCountInput.value = ''; quizContainer.innerHTML = ''; examScoreInput.value = ''; mcoScoreInput.value = ''; gradeResult.style.display = 'none'; quizAverageValue.textContent='--'; finalGradeValue.textContent='--'; gradeEquivalent.textContent='--'; });
+    },
+    7: (container) => {
+      container.innerHTML = `<h1>Exercise 4 - Activity 7: Number Comparison</h1>
+        <p>Enter two numbers to find out which one is greater.</p>
+        <div class="panel-card">
+          <div class="form-group">
+            <label for="firstNumber">First number:</label>
+            <input type="number" id="firstNumber" class="form-input" placeholder="Enter first number">
+          </div>
+          <div class="form-group">
+            <label for="secondNumber">Second number:</label>
+            <input type="number" id="secondNumber" class="form-input" placeholder="Enter second number">
+          </div>
+          <button id="compareNumberBtn" class="btn btn-primary">Compare</button>
+          <p id="compareResult" class="result-box" style="display:none"></p>
+        </div>`;
+
+      container.querySelector('#compareNumberBtn').addEventListener('click', () => {
+        const firstNumber = parseFloat(container.querySelector('#firstNumber').value);
+        const secondNumber = parseFloat(container.querySelector('#secondNumber').value);
+        const result = container.querySelector('#compareResult');
+
+        if (isNaN(firstNumber) || isNaN(secondNumber)) {
+          result.textContent = 'Please enter both numbers.';
+        } else if (firstNumber > secondNumber) {
+          result.textContent = firstNumber + ' is greater than ' + secondNumber + '.';
+        } else if (secondNumber > firstNumber) {
+          result.textContent = secondNumber + ' is greater than ' + firstNumber + '.';
+        } else {
+          result.textContent = 'Both numbers are equal.';
+        }
+        result.style.display = 'block';
+      });
     }
   }
 }

@@ -711,6 +711,40 @@ const activities = {
         result.style.display = 'block';
       });
     },
+    // Activity 7 for Exercise 4: Simple number comparison
+    7: function() {
+      contentBox.innerHTML = `<h1>Exercise 4 - Activity 7: Number Comparison</h1>
+        <p>Enter two numbers to find out which one is greater.</p>
+        <div class="panel-card">
+          <div class="form-group">
+            <label for="firstNumber" class="form-label">First number:</label>
+            <input type="number" id="firstNumber" class="form-input" placeholder="Enter first number">
+          </div>
+          <div class="form-group">
+            <label for="secondNumber" class="form-label">Second number:</label>
+            <input type="number" id="secondNumber" class="form-input" placeholder="Enter second number">
+          </div>
+          <button id="compareNumberBtn" class="btn btn-primary">Compare</button>
+          <p id="compareResult" class="result-box" style="display: none;"></p>
+        </div>`;
+
+      document.getElementById('compareNumberBtn').addEventListener('click', function() {
+        const firstNumber = parseFloat(document.getElementById('firstNumber').value);
+        const secondNumber = parseFloat(document.getElementById('secondNumber').value);
+        const result = document.getElementById('compareResult');
+
+        if (isNaN(firstNumber) || isNaN(secondNumber)) {
+          result.textContent = 'Please enter both numbers.';
+        } else if (firstNumber > secondNumber) {
+          result.textContent = firstNumber + ' is greater than ' + secondNumber + '.';
+        } else if (secondNumber > firstNumber) {
+          result.textContent = secondNumber + ' is greater than ' + firstNumber + '.';
+        } else {
+          result.textContent = 'Both numbers are equal.';
+        }
+        result.style.display = 'block';
+      });
+    },
     // Activity 4 for Exercise 4: Attendance status tracker
     4: function() {
       contentBox.innerHTML = `<h1>Exercise 4 - Activity 4: Student Attendance Tracker</h1>
