@@ -256,7 +256,7 @@ export function Ex4Act7(){
 
   return (
     <div>
-      <h1>Exercise 4 - Activity 7: Number Comparison</h1>
+      <h1>Exercise 3 - Activity 7: Number Comparison</h1>
       <p>Enter two numbers to find out which one is greater.</p>
       <div className="panel-card">
         <div className="form-group">
@@ -294,8 +294,8 @@ export const activityComponents = {
   '2-7': Ex3Act7,
   '2-8': TodoList,
   '2-9': Ex3Act9,
-  '4-1': GradeCalculator,
-  '4-7': Ex4Act7
+  '3-1': GradeCalculator,
+  '3-7': Ex4Act7
 }
 
 export default activityComponents

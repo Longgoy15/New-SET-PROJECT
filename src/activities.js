@@ -212,9 +212,9 @@ export const activities = {
       });
     }
   },
-  4: {
+  3: {
     1: (container) => {
-      container.innerHTML = `<h1>Exercise 4 - Activity 1: Student Grade Calculator</h1>
+      container.innerHTML = `<h1>Exercise 3 - Activity 1: Student Grade Calculator</h1>
         <div class="panel-card">
           <div class="form-group"><label>Number of Quizzes:</label><input id="quizCount" type="number" min="0"></div>
           <div id="quizContainer"></div>
@@ -259,7 +259,7 @@ export const activities = {
       container.querySelector('#resetGradeBtn').addEventListener('click', () => { quizCountInput.value = ''; quizContainer.innerHTML = ''; examScoreInput.value = ''; mcoScoreInput.value = ''; gradeResult.style.display = 'none'; quizAverageValue.textContent='--'; finalGradeValue.textContent='--'; gradeEquivalent.textContent='--'; });
     },
     7: (container) => {
-      container.innerHTML = `<h1>Exercise 4 - Activity 7: Number Comparison</h1>
+      container.innerHTML = `<h1>Exercise 3 - Activity 7: Number Comparison</h1>
         <p>Enter two numbers to find out which one is greater.</p>
         <div class="panel-card">
           <div class="form-group">

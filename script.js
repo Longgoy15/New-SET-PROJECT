@@ -460,11 +460,11 @@ const activities = {
       });
     },
   },
-  // Exercise 4 activities
-  4: {
-    // Activity 1 for Exercise 4: Student grade calculator
+  // Exercise 3 activities
+  3: {
+    // Activity 1 for Exercise 3: Student grade calculator
     1: function() {
-      contentBox.innerHTML = `<h1>Exercise 4 - Activity 1: Student Grade Calculator</h1>
+      contentBox.innerHTML = `<h1>Exercise 3 - Activity 1: Student Grade Calculator</h1>
         <p><strong>Objective:</strong> Create a Grade Calculator using Event Listeners with Arrow Functions.</p>
         <p><strong>Formula:</strong> Final Grade = Quiz (20%) + Exam (30%) + MCO (50%)</p>
         
@@ -594,9 +594,9 @@ const activities = {
         console.log('Form reset.');
       });
     },
-    // Activity 2 for Exercise 4: Electricity bill calculator
+    // Activity 2 for Exercise 3: Electricity bill calculator
     2: function() {
-      contentBox.innerHTML = `<h1>Exercise 4 - Activity 2: Electricity Bill Calculator</h1>
+      contentBox.innerHTML = `<h1>Exercise 3 - Activity 2: Electricity Bill Calculator</h1>
         <p>Enter the previous and current meter readings and the electricity rate to estimate your bill.</p>
         <form id="electricityBillForm" class="panel-card" style="max-width: 500px;">
           <div class="form-group">
@@ -659,9 +659,9 @@ const activities = {
         result.style.display = 'block';
       });
     },
-    // Activity 3 for Exercise 4: Personalized study session planner
+    // Activity 3 for Exercise 3: Personalized study session planner
     3: function() {
-      contentBox.innerHTML = `<h1>Exercise 4 - Activity 3: Study Session Planner</h1>
+      contentBox.innerHTML = `<h1>Exercise 3 - Activity 3: Study Session Planner</h1>
         <p>Create a simple study schedule based on your available time and preferred learning style.</p>
         <form id="studyPlannerForm" class="panel-card" style="max-width: 620px;">
           <div class="form-group">
@@ -738,9 +738,9 @@ const activities = {
         result.style.display = 'block';
       });
     },
-    // Activity 7 for Exercise 4: Simple number comparison
+    // Activity 7 for Exercise 3: Simple number comparison
     7: function() {
-      contentBox.innerHTML = `<h1>Exercise 4 - Activity 7: Number Comparison</h1>
+      contentBox.innerHTML = `<h1>Exercise 3 - Activity 7: Number Comparison</h1>
         <p>Enter two numbers to find out which one is greater.</p>
         <div class="panel-card">
           <div class="form-group">
@@ -772,9 +772,9 @@ const activities = {
         result.style.display = 'block';
       });
     },
-    // Activity 4 for Exercise 4: Attendance status tracker
+    // Activity 4 for Exercise 3: Attendance status tracker
     4: function() {
-      contentBox.innerHTML = `<h1>Exercise 4 - Activity 4: Student Attendance Tracker</h1>
+      contentBox.innerHTML = `<h1>Exercise 3 - Activity 4: Student Attendance Tracker</h1>
         <p>Enter class attendance records to calculate a student's attendance percentage and status.</p>
         <form id="attendanceForm" class="panel-card" style="max-width: 620px;">
           <div class="form-group">
@@ -857,9 +857,9 @@ const activities = {
         result.style.display = 'block';
       });
     },
-    // Activity 5 for Exercise 4: Assignment deadline tracker
+    // Activity 5 for Exercise 3: Assignment deadline tracker
     5: function() {
-      contentBox.innerHTML = `<h1>Exercise 4 - Activity 5: Assignment Deadline Tracker</h1>
+      contentBox.innerHTML = `<h1>Exercise 3 - Activity 5: Assignment Deadline Tracker</h1>
         <p>Add assignments and monitor their remaining time and priority.</p>
         <form id="deadlineForm" class="panel-card" style="max-width: 620px;">
           <div class="form-group">
@@ -986,9 +986,9 @@ const activities = {
         renderAssignments();
       });
     },
-    // Activity 6 for Exercise 4: Simple coin flip simulator
+    // Activity 6 for Exercise 3: Simple coin flip simulator
     6: function() {
-      contentBox.innerHTML = `<h1>Exercise 4 - Activity 6: Coin Flip Simulator</h1>
+      contentBox.innerHTML = `<h1>Exercise 3 - Activity 6: Coin Flip Simulator</h1>
         <p>Click the coin to flip it and see whether it lands on Heads or Tails.</p>
         <div class="panel-card" style="max-width: 420px; text-align: center;">
           <button id="coinButton" type="button" class="btn btn-primary"
@@ -1128,7 +1128,7 @@ function buildExerciseMenu() {
   if (!exerciseMenu) return;
   exerciseMenu.innerHTML = '';
 
-  [1, 2, 4].forEach(exerciseId => {
+  [1, 2, 3].forEach(exerciseId => {
     if (!activities[exerciseId]) return;
 
     const exerciseItem = document.createElement('li');
