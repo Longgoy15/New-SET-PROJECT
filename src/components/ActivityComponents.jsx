@@ -191,6 +191,28 @@ export function Ex3Act7(){
   )
 }
 
+export function Ex3Act9(){
+  const [number, setNumber] = useState('')
+  const [result, setResult] = useState('')
+
+  function checkNumber() {
+    const value = parseInt(number, 10)
+    if (isNaN(value)) setResult('Please enter a number.')
+    else if (value % 2 === 0) setResult(value + ' is an even number.')
+    else setResult(value + ' is an odd number.')
+  }
+
+  return (
+    <div>
+      <h1>Exercise 3 - Activity 9: Even or Odd Checker</h1>
+      <p>Enter a number and check whether it is even or odd.</p>
+      <input type="number" className="form-input small" value={number} onChange={e => setNumber(e.target.value)} placeholder="Enter a number" />
+      <button className="btn btn-primary" onClick={checkNumber}>Check Number</button>
+      {result && <p className="result-box">{result}</p>}
+    </div>
+  )
+}
+
 // mapping helper
 export const activityComponents = {
   '1-1': Ex2Act1,
@@ -209,6 +231,7 @@ export const activityComponents = {
   '3-6': Ex3Act6,
   '3-7': Ex3Act7,
   '3-8': TodoList,
+  '3-9': Ex3Act9,
   '4-1': GradeCalculator
 }
 

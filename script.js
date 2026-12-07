@@ -407,6 +407,31 @@ const activities = {
         });
       });
     },
+
+    // Activity 9 for Exercise 3: Simple even or odd checker
+    9: function() {
+      contentBox.innerHTML = `<h1>Exercise 3 - Activity 9: Even or Odd Checker</h1>
+        <p>Enter a number and check whether it is even or odd.</p>
+        <div class="panel-card">
+          <input type="number" id="numberInput" placeholder="Enter a number" class="form-input small">
+          <button id="checkNumberBtn" class="btn btn-primary">Check Number</button>
+          <p id="numberResult" class="result-box" style="display: none;"></p>
+        </div>`;
+
+      document.getElementById('checkNumberBtn').addEventListener('click', function() {
+        const number = parseInt(document.getElementById('numberInput').value, 10);
+        const result = document.getElementById('numberResult');
+
+        if (isNaN(number)) {
+          result.textContent = 'Please enter a number.';
+        } else if (number % 2 === 0) {
+          result.textContent = number + ' is an even number.';
+        } else {
+          result.textContent = number + ' is an odd number.';
+        }
+        result.style.display = 'block';
+      });
+    },
   },
   // Exercise 4 activities
   4: {

@@ -173,6 +173,22 @@ export const activities = {
         li.appendChild(span); li.appendChild(del); container.querySelector('#todoList').appendChild(li); input.value = '';
       });
       container.querySelectorAll('.deleteTodo').forEach(b => b.addEventListener('click', function(){ this.parentElement.remove(); }));
+    },
+    9: (container) => {
+      container.innerHTML = `<h1>Exercise 3 - Activity 9: Even or Odd Checker</h1>
+        <p>Enter a number and check whether it is even or odd.</p>
+        <input type="number" id="numberInput" class="form-input small" placeholder="Enter a number">
+        <button id="checkNumberBtn" class="btn btn-primary">Check Number</button>
+        <p id="numberResult" class="result-box" style="display:none"></p>`;
+
+      container.querySelector('#checkNumberBtn').addEventListener('click', () => {
+        const number = parseInt(container.querySelector('#numberInput').value, 10);
+        const result = container.querySelector('#numberResult');
+        if (isNaN(number)) result.textContent = 'Please enter a number.';
+        else if (number % 2 === 0) result.textContent = number + ' is an even number.';
+        else result.textContent = number + ' is an odd number.';
+        result.style.display = 'block';
+      });
     }
   },
   4: {
