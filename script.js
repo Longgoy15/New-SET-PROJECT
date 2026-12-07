@@ -1034,6 +1034,37 @@ const activities = {
         headsCount.textContent = '0';
         tailsCount.textContent = '0';
       });
+    },
+    // Activity 8 for Exercise 3: Simple multiplication table
+    8: function() {
+      contentBox.innerHTML = `<h1>Exercise 3 - Activity 8: Multiplication Table</h1>
+        <p>Enter a number to show its multiplication table from 1 to 10.</p>
+        <div class="panel-card">
+          <input type="number" id="tableNumber" placeholder="Enter a number" class="form-input small">
+          <button id="showTableBtn" class="btn btn-primary">Show Table</button>
+          <ul id="tableOutput" class="card-list"></ul>
+        </div>`;
+
+      document.getElementById('showTableBtn').addEventListener('click', function() {
+        const number = parseFloat(document.getElementById('tableNumber').value);
+        const output = document.getElementById('tableOutput');
+        output.innerHTML = '';
+
+        if (isNaN(number)) {
+          const item = document.createElement('li');
+          item.className = 'card-list-item';
+          item.textContent = 'Please enter a number.';
+          output.appendChild(item);
+          return;
+        }
+
+        for (let i = 1; i <= 10; i++) {
+          const item = document.createElement('li');
+          item.className = 'card-list-item';
+          item.textContent = number + ' x ' + i + ' = ' + (number * i);
+          output.appendChild(item);
+        }
+      });
     }
   }
 };

@@ -290,6 +290,34 @@ export const activities = {
         }
         result.style.display = 'block';
       });
+    },
+    8: (container) => {
+      container.innerHTML = `<h1>Exercise 3 - Activity 8: Multiplication Table</h1>
+        <p>Enter a number to show its multiplication table from 1 to 10.</p>
+        <input type="number" id="tableNumber" class="form-input small" placeholder="Enter a number">
+        <button id="showTableBtn" class="btn btn-primary">Show Table</button>
+        <ul id="tableOutput" class="card-list"></ul>`;
+
+      container.querySelector('#showTableBtn').addEventListener('click', () => {
+        const number = parseFloat(container.querySelector('#tableNumber').value);
+        const output = container.querySelector('#tableOutput');
+        output.innerHTML = '';
+
+        if (isNaN(number)) {
+          const item = document.createElement('li');
+          item.className = 'card-list-item';
+          item.textContent = 'Please enter a number.';
+          output.appendChild(item);
+          return;
+        }
+
+        for (let i = 1; i <= 10; i++) {
+          const item = document.createElement('li');
+          item.className = 'card-list-item';
+          item.textContent = number + ' x ' + i + ' = ' + (number * i);
+          output.appendChild(item);
+        }
+      });
     }
   }
 }
