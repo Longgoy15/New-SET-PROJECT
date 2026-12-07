@@ -105,9 +105,9 @@ export const activities = {
       });
     }
   },
-  3: {
+  2: {
     1: (container) => {
-      container.innerHTML = `<h1>Exercise 3 - Activity 1: Change Background Color</h1>
+      container.innerHTML = `<h1>Exercise 2 - Activity 1: Change Background Color</h1>
         <button id="colorBtn" class="btn btn-primary">Change Background Color</button>
         <div id="colorOutput">Current color: <span id="colorValue">#ffffff</span></div>`;
       const colorBtn = container.querySelector('#colorBtn');
@@ -120,7 +120,7 @@ export const activities = {
       });
     },
     2: (container) => {
-      container.innerHTML = `<h1>Exercise 3 - Activity 2: Dark Mode Toggle</h1>
+      container.innerHTML = `<h1>Exercise 2 - Activity 2: Dark Mode Toggle</h1>
         <button id="darkModeBtn" class="btn btn-dark">Dark Mode</button>`;
       let isDarkMode = false;
       const btn = container.querySelector('#darkModeBtn');
@@ -131,7 +131,7 @@ export const activities = {
       });
     },
     3: (container) => {
-      container.innerHTML = `<h1>Exercise 3 - Activity 3: Add List Items</h1>
+      container.innerHTML = `<h1>Exercise 2 - Activity 3: Add List Items</h1>
         <input type="text" id="itemInput" placeholder="Enter item name">
         <button id="addBtn">Add Item</button>
         <ul id="itemList"><li>Item 1</li><li>Item 2</li></ul>`;
@@ -146,7 +146,7 @@ export const activities = {
       });
     },
     4: (container) => {
-      container.innerHTML = `<h1>Exercise 3 - Activity 4: Remove Paragraph</h1>
+      container.innerHTML = `<h1>Exercise 2 - Activity 4: Remove Paragraph</h1>
         <button id="removeBtn">Remove Paragraph</button>
         <div id="paraContainer"><p>Paragraph 1</p><p>Paragraph 2</p><p>Paragraph 3</p></div>`;
       container.querySelector('#removeBtn').addEventListener('click', () => {
@@ -154,7 +154,7 @@ export const activities = {
       });
     },
     5: (container) => {
-      container.innerHTML = `<h1>Exercise 3 - Activity 5: Character Counter</h1>
+      container.innerHTML = `<h1>Exercise 2 - Activity 5: Character Counter</h1>
         <input id="charInput" placeholder="Type...">
         <p>Character Count: <span id="charCount">0</span></p>`;
       container.querySelector('#charInput').addEventListener('input', function() {
@@ -162,7 +162,7 @@ export const activities = {
       });
     },
     6: (container) => {
-      container.innerHTML = `<h1>Exercise 3 - Activity 6: Addition Calculator</h1>
+      container.innerHTML = `<h1>Exercise 2 - Activity 6: Addition Calculator</h1>
         <input id="num1" type="number"><input id="num2" type="number"><button id="calcBtn">Calculate</button>
         <div id="result" style="display:none">Sum: <span id="sumValue">0</span></div>`;
       container.querySelector('#calcBtn').addEventListener('click', () => {
@@ -173,7 +173,7 @@ export const activities = {
       });
     },
     7: (container) => {
-      container.innerHTML = `<h1>Exercise 3 - Activity 7: Change Image</h1>
+      container.innerHTML = `<h1>Exercise 2 - Activity 7: Change Image</h1>
         <img id="dynamicImage" src="" style="max-width:300px;display:block"><button id="changeImgBtn">Change Image</button>`;
       const images = [];
       let idx = 0;
@@ -183,7 +183,7 @@ export const activities = {
       });
     },
     8: (container) => {
-      container.innerHTML = `<h1>Exercise 3 - Activity 8: Mini To-Do List</h1>
+      container.innerHTML = `<h1>Exercise 2 - Activity 8: Mini To-Do List</h1>
         <input id="todoInput"><button id="addTodoBtn">Add</button>
         <ul id="todoList"><li>Sample task <button class="deleteTodo">Delete</button></li></ul>`;
       container.querySelector('#addTodoBtn').addEventListener('click', () => {
@@ -196,7 +196,7 @@ export const activities = {
       container.querySelectorAll('.deleteTodo').forEach(b => b.addEventListener('click', function(){ this.parentElement.remove(); }));
     },
     9: (container) => {
-      container.innerHTML = `<h1>Exercise 3 - Activity 9: Even or Odd Checker</h1>
+      container.innerHTML = `<h1>Exercise 2 - Activity 9: Even or Odd Checker</h1>
         <p>Enter a number and check whether it is even or odd.</p>
         <input type="number" id="numberInput" class="form-input small" placeholder="Enter a number">
         <button id="checkNumberBtn" class="btn btn-primary">Check Number</button>

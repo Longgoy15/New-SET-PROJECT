@@ -128,13 +128,13 @@ export function Ex1Act9(){
   )
 }
 
-// Exercise 3 components
+// Exercise 2 components
 export function Ex3Act1(){
   const [bg, setBg] = useState('#ffffff')
   const colors = ['#FFB6C1', '#FFD700', '#87CEEB', '#90EE90', '#FFB347', '#DDA0DD', '#F0E68C']
   return (
     <div style={{background:bg,padding:8,borderRadius:6}}>
-      <h1>Exercise 3 - Activity 1: Change Background Color</h1>
+      <h1>Exercise 2 - Activity 1: Change Background Color</h1>
       <p>Click the button to change the background color of the content box.</p>
       <button id="colorBtn" className="btn btn-primary" onClick={()=>{ const c = colors[Math.floor(Math.random()*colors.length)]; setBg(c) }}>Change Background Color</button>
       <div className="text-muted">Current color: <span id="colorValue">{bg}</span></div>
@@ -146,7 +146,7 @@ export function Ex3Act2(){
   const [isDark, setIsDark] = useState(false)
   return (
     <div>
-      <h1>Exercise 3 - Activity 2: Dark Mode Toggle</h1>
+      <h1>Exercise 2 - Activity 2: Dark Mode Toggle</h1>
       <p>Toggle between light and dark mode. The entire content box will change.</p>
       <button className="btn btn-dark" onClick={()=>setIsDark(s=>!s)}>{isDark ? 'Light Mode' : 'Dark Mode'}</button>
       <div style={{marginTop:12, padding:12, background:isDark? '#333':'', color:isDark? '#fff':''}}>Preview area</div>
@@ -159,7 +159,7 @@ export function Ex3Act3(){
   const [val, setVal] = useState('')
   return (
     <div>
-      <h1>Exercise 3 - Activity 3: Add List Items</h1>
+      <h1>Exercise 2 - Activity 3: Add List Items</h1>
       <input value={val} onChange={e=>setVal(e.target.value)} placeholder="Enter item name" className="form-input small" />
       <button className="btn btn-success" onClick={()=>{ const name = val.trim() || ('Item ' + (items.length+1)); setItems(prev=>[...prev,name]); setVal('')}}>Add Item</button>
       <ul>{items.map((it,i)=><li key={i} className="card-list-item">{it}</li>)}</ul>
@@ -171,7 +171,7 @@ export function Ex3Act4(){
   const [paras, setParas] = useState(['Paragraph 1','Paragraph 2','Paragraph 3','Paragraph 4'])
   return (
     <div>
-      <h1>Exercise 3 - Activity 4: Remove Paragraph</h1>
+      <h1>Exercise 2 - Activity 4: Remove Paragraph</h1>
       <p>Click the button below to remove paragraphs one by one.</p>
       <button className="btn btn-danger" onClick={()=>setParas(p=>p.slice(0,-1))}>Remove Paragraph</button>
       <div id="paraContainer">{paras.map((t,i)=><p key={i} className="card-list-item">{t}</p>)}</div>
@@ -183,7 +183,7 @@ export function Ex3Act5(){
   const [text, setText] = useState('')
   return (
     <div>
-      <h1>Exercise 3 - Activity 5: Character Counter</h1>
+      <h1>Exercise 2 - Activity 5: Character Counter</h1>
       <input id="charInput" value={text} onChange={e=>setText(e.target.value)} placeholder="Type something..." className="form-input" />
       <p className="form-label">Character Count: <span id="charCount">{text.length}</span> / 100</p>
       <div id="charDisplay" className="card-list-item">Characters: {text.length}</div>
@@ -195,7 +195,7 @@ export function Ex3Act6(){
   const [n1,setN1]=useState(''); const [n2,setN2]=useState(''); const [sum,setSum]=useState(null)
   return (
     <div>
-      <h1>Exercise 3 - Activity 6: Addition Calculator</h1>
+      <h1>Exercise 2 - Activity 6: Addition Calculator</h1>
       <input type="number" id="num1" className="form-input small" value={n1} onChange={e=>setN1(e.target.value)} />
       <input type="number" id="num2" className="form-input small" value={n2} onChange={e=>setN2(e.target.value)} />
       <button className="btn btn-primary" onClick={()=>{ setSum((parseFloat(n1)||0)+(parseFloat(n2)||0)) }}>Calculate</button>
@@ -210,7 +210,7 @@ export function Ex3Act7(){
   const [src,setSrc]=useState('')
   return (
     <div>
-      <h1>Exercise 3 - Activity 7: Change Image</h1>
+      <h1>Exercise 2 - Activity 7: Change Image</h1>
       <p>Image rotation requires configuring image paths in the project.</p>
       <img id="dynamicImage" src={src} style={{maxWidth:300,display:'block'}} alt="" />
       <button className="btn btn-primary" onClick={()=>{ if(images.length===0){ alert('No images configured') } else { const n=(idx+1)%images.length; setIdx(n); setSrc(images[n]); } }}>Change Image</button>
@@ -231,7 +231,7 @@ export function Ex3Act9(){
 
   return (
     <div>
-      <h1>Exercise 3 - Activity 9: Even or Odd Checker</h1>
+      <h1>Exercise 2 - Activity 9: Even or Odd Checker</h1>
       <p>Enter a number and check whether it is even or odd.</p>
       <input type="number" className="form-input small" value={number} onChange={e => setNumber(e.target.value)} placeholder="Enter a number" />
       <button className="btn btn-primary" onClick={checkNumber}>Check Number</button>
@@ -285,15 +285,15 @@ export const activityComponents = {
   '1-7': Ex2Act7,
   '1-8': Ex2Act8,
   '1-9': Ex1Act9,
-  '3-1': Ex3Act1,
-  '3-2': Ex3Act2,
-  '3-3': Ex3Act3,
-  '3-4': Ex3Act4,
-  '3-5': Ex3Act5,
-  '3-6': Ex3Act6,
-  '3-7': Ex3Act7,
-  '3-8': TodoList,
-  '3-9': Ex3Act9,
+  '2-1': Ex3Act1,
+  '2-2': Ex3Act2,
+  '2-3': Ex3Act3,
+  '2-4': Ex3Act4,
+  '2-5': Ex3Act5,
+  '2-6': Ex3Act6,
+  '2-7': Ex3Act7,
+  '2-8': TodoList,
+  '2-9': Ex3Act9,
   '4-1': GradeCalculator,
   '4-7': Ex4Act7
 }

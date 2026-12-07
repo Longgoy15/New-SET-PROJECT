@@ -236,11 +236,11 @@ const activities = {
       });
     },
   },
-  // Exercise 3 activities
-  3: {
-    // Activity 1 for Exercise 3: Baguhin ang background color randomly
+  // Exercise 2 activities
+  2: {
+    // Activity 1 for Exercise 2: Baguhin ang background color randomly
     1: function() {
-      contentBox.innerHTML = `<h1>Exercise 3 - Activity 1: Change Background Color</h1>
+      contentBox.innerHTML = `<h1>Exercise 2 - Activity 1: Change Background Color</h1>
         <p>Click the button to change the background color of the content box.</p>
         <button id="colorBtn" class="btn btn-primary">Change Background Color</button>
         <div id="colorOutput" class="text-muted">
@@ -263,9 +263,9 @@ const activities = {
       }
     },
     
-    // Activity 2 for Exercise 3: Dark mode toggle
+    // Activity 2 for Exercise 2: Dark mode toggle
     2: function() {
-      contentBox.innerHTML = `<h1>Exercise 3 - Activity 2: Dark Mode Toggle</h1>
+      contentBox.innerHTML = `<h1>Exercise 2 - Activity 2: Dark Mode Toggle</h1>
         <p>Toggle between light and dark mode.  The entire content box will change.</p>
         <button id="darkModeBtn" class="btn btn-dark">Dark Mode</button>`;
       let isDarkMode = false;
@@ -284,9 +284,9 @@ const activities = {
       });
     },
     
-    // Activity 3 for Exercise 3: Magdagdag ng list items dynamically
+    // Activity 3 for Exercise 2: Magdagdag ng list items dynamically
     3: function() {
-      contentBox.innerHTML = `<h1>Exercise 3 - Activity 3: Add List Items</h1>
+      contentBox.innerHTML = `<h1>Exercise 2 - Activity 3: Add List Items</h1>
         <p>Click the button to add new items to the list.</p>
         <input type="text" id="itemInput" placeholder="Enter item name" class="form-input small">
         <button id="addBtn" class="btn btn-success">Add Item</button>
@@ -307,9 +307,9 @@ const activities = {
       });
     },
     
-    // Activity 4 for Exercise 3: Tanggalin ang paragraphs one by one
+    // Activity 4 for Exercise 2: Tanggalin ang paragraphs one by one
     4: function() {
-      contentBox.innerHTML = `<h1>Exercise 3 - Activity 4: Remove Paragraph</h1>
+      contentBox.innerHTML = `<h1>Exercise 2 - Activity 4: Remove Paragraph</h1>
         <p>Click the button below to remove paragraphs one by one.</p>
         <button id="removeBtn" class="btn btn-danger">Remove Paragraph</button>
         <div id="paraContainer">
@@ -326,9 +326,9 @@ const activities = {
       });
     },
     
-    // Activity 5 for Exercise 3: Character counter for input field
+    // Activity 5 for Exercise 2: Character counter for input field
     5: function() {
-      contentBox.innerHTML = `<h1>Exercise 3 - Activity 5: Character Counter</h1>
+      contentBox.innerHTML = `<h1>Exercise 2 - Activity 5: Character Counter</h1>
         <p>Type in the input field below to see the character count.</p>
         <input type="text" id="charInput" placeholder="Type something..." class="form-input">
         <p class="form-label">Character Count: <span id="charCount">0</span> / 100</p>
@@ -342,9 +342,9 @@ const activities = {
       });
     },
     
-    // Activity 6 for Exercise 3: Addition calculator
+    // Activity 6 for Exercise 2: Addition calculator
     6: function() {
-      contentBox.innerHTML = `<h1>Exercise 3 - Activity 6: Addition Calculator</h1>
+      contentBox.innerHTML = `<h1>Exercise 2 - Activity 6: Addition Calculator</h1>
         <p>Enter two numbers and click Calculate to get the sum.</p>
         <div class="panel-card">
           <input type="number" id="num1" placeholder="Enter first number" class="form-input small">
@@ -363,9 +363,9 @@ const activities = {
       });
     },
     
-    // Activity 7 for Exercise 3: Baguhin ang image on button click
+    // Activity 7 for Exercise 2: Baguhin ang image on button click
     7: function() {
-      contentBox.innerHTML = `<h1>Exercise 3 - Activity 7: Change Image</h1>
+      contentBox.innerHTML = `<h1>Exercise 2 - Activity 7: Change Image</h1>
         <p>Click the button to change the image.</p>
         <img id="dynamicImage" src="file:///C:/Users/admin/OneDrive/Pictures/IMG_20240310_151830.jpg" class="card-list-item" style="max-width: 300px; display: block;">
         <button id="changeImgBtn" class="btn btn-primary">Change Image</button>`;
@@ -381,9 +381,9 @@ const activities = {
       });
     },
     
-    // Activity 8 for Exercise 3: Mini to-do list
+    // Activity 8 for Exercise 2: Mini to-do list
     8: function() {
-      contentBox.innerHTML = `<h1>Exercise 3 - Activity 8: Mini To-Do List</h1>
+      contentBox.innerHTML = `<h1>Exercise 2 - Activity 8: Mini To-Do List</h1>
         <p>Create and manage your to-do list.</p>
         <div class="panel-card">
           <input type="text" id="todoInput" placeholder="Enter a task..." class="form-input" style="max-width: 350px; width: calc(100% - 120px);">
@@ -435,9 +435,9 @@ const activities = {
       });
     },
 
-    // Activity 9 for Exercise 3: Simple even or odd checker
+    // Activity 9 for Exercise 2: Simple even or odd checker
     9: function() {
-      contentBox.innerHTML = `<h1>Exercise 3 - Activity 9: Even or Odd Checker</h1>
+      contentBox.innerHTML = `<h1>Exercise 2 - Activity 9: Even or Odd Checker</h1>
         <p>Enter a number and check whether it is even or odd.</p>
         <div class="panel-card">
           <input type="number" id="numberInput" placeholder="Enter a number" class="form-input small">
@@ -1128,7 +1128,7 @@ function buildExerciseMenu() {
   if (!exerciseMenu) return;
   exerciseMenu.innerHTML = '';
 
-  [1, 3, 4].forEach(exerciseId => {
+  [1, 2, 4].forEach(exerciseId => {
     if (!activities[exerciseId]) return;
 
     const exerciseItem = document.createElement('li');
